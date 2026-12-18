@@ -481,6 +481,10 @@ function Library.new(config)
                     label.Text = tostring(text)
                 end
 
+                function textMethods:SetColor(color)
+                    label.TextColor3 = color
+                end
+
                 function textMethods:GetText()
                     return label.Text
                 end
