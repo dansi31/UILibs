@@ -49,7 +49,7 @@ function Library.Create(Config)
         Title = Config.Title or "Key System"
     }
 
-    local GuiParent = Player:WaitForChild("PlayerGui")
+    local GuiParent = gethui()
 
     local Gui = Create("ScreenGui", {
         Name = "PurpleKeySystem",
