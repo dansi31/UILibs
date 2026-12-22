@@ -353,7 +353,7 @@ function Library.Create(Config)
 					CheckButton.Active = true
 				end
 			else
-				writefile(`Key_{Settings.Script}.json`)
+				writefile(`Key_{Settings.Script}.json`, Key)
 			end
 
 		end)
