@@ -1,6 +1,6 @@
 
 --[[
-    NOVA UI v3.0 TACTICAL
+    NOVA UI v3.2 TACTICAL
     Luau UI Library
     Executors: Real / Xeno
 
@@ -133,7 +133,7 @@ function Library.new(config)
         Text = string.upper(config.Title or "NOVA CONTROL"),
         TextColor3 = C.text,
         Font = Enum.Font.GothamBold,
-        TextSize = 13,
+        TextSize = 15,
         TextXAlignment = Enum.TextXAlignment.Left
     },header)
 
@@ -373,7 +373,7 @@ function Library.new(config)
             Size = mobileLayout and UDim2.fromOffset(112,38) or UDim2.new(1,0,0,34),
             Text = "   "..string.upper(tostring(name)),
             TextXAlignment = Enum.TextXAlignment.Left,
-            TextSize = 10,
+            TextSize = 12,
             Font = Enum.Font.GothamSemibold,
             TextColor3 = C.muted,
             BackgroundColor3 = C.bg,
