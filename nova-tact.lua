@@ -107,12 +107,12 @@ function Library.new(config)
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling
     },guiParent)
 
-    local expandedSize = UDim2.fromOffset(600,380)
+    local expandedSize = UDim2.fromOffset(640,390)
     local minimized = false
 
     local window = make("Frame", {
         Size = expandedSize,
-        Position = UDim2.new(0.5,-300,0.5,-190),
+        Position = UDim2.new(0.5,-320,0.5,-195),
         BackgroundColor3 = C.bg,
         BorderSizePixel = 0,
         ClipsDescendants = true
@@ -304,8 +304,8 @@ function Library.new(config)
 
         mobileLayout = viewportWidth <= 650 or (UIS.TouchEnabled and viewportWidth <= 900)
 
-        local width = math.max(260, math.min(600, viewportWidth - 20))
-        local height = math.max(220, math.min(380, viewportHeight - 24))
+        local width = math.max(260, math.min(640, viewportWidth - 20))
+        local height = math.max(220, math.min(390, viewportHeight - 24))
         expandedSize = UDim2.fromOffset(width,height)
 
         window.Size = minimized and UDim2.fromOffset(width,42) or expandedSize
@@ -324,19 +324,19 @@ function Library.new(config)
             content.Size = UDim2.new(1,-16,1,-102)
         else
             sidebar.Position = UDim2.fromOffset(0,42)
-            sidebar.Size = UDim2.new(0,130,1,-42)
+            sidebar.Size = UDim2.new(0,175,1,-42)
             tabs.Position = UDim2.fromOffset(8,10)
             tabs.Size = UDim2.new(1,-16,1,-20)
             tabs.AutomaticCanvasSize = Enum.AutomaticSize.Y
             tabs.ScrollingDirection = Enum.ScrollingDirection.Y
             tabsLayout.FillDirection = Enum.FillDirection.Vertical
             tabsLayout.Padding = UDim.new(0,6)
-            content.Position = UDim2.fromOffset(142,52)
-            content.Size = UDim2.new(1,-154,1,-62)
+            content.Position = UDim2.fromOffset(187,52)
+            content.Size = UDim2.new(1,-199,1,-62)
         end
 
         for _,item in ipairs(api.Tabs) do
-            item.Button.Size = mobileLayout and UDim2.fromOffset(112,38) or UDim2.new(1,0,0,34)
+            item.Button.Size = mobileLayout and UDim2.fromOffset(150,38) or UDim2.new(1,0,0,36)
         end
     end
 
@@ -370,7 +370,7 @@ function Library.new(config)
 
     function api:CreateTab(name)
         local button = make("TextButton", {
-            Size = mobileLayout and UDim2.fromOffset(112,38) or UDim2.new(1,0,0,34),
+            Size = mobileLayout and UDim2.fromOffset(150,38) or UDim2.new(1,0,0,36),
             Text = "   "..string.upper(tostring(name)),
             TextXAlignment = Enum.TextXAlignment.Left,
             TextSize = 12,
