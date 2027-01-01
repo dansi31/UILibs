@@ -23,7 +23,7 @@ local C = {
     bg = Color3.fromRGB(12,13,16),
     side = Color3.fromRGB(19,20,24),
     element = Color3.fromRGB(27,29,34),
-    accent = Color3.fromRGB(224,226,232),
+    accent = Color3.fromRGB(116,86,255),
     text = Color3.fromRGB(242,243,246),
     muted = Color3.fromRGB(132,136,145),
     line = Color3.fromRGB(43,45,51)
@@ -107,12 +107,12 @@ function Library.new(config)
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling
     },guiParent)
 
-    local expandedSize = UDim2.fromOffset(720,430)
+    local expandedSize = UDim2.fromOffset(600,380)
     local minimized = false
 
     local window = make("Frame", {
         Size = expandedSize,
-        Position = UDim2.new(0.5,-360,0.5,-215),
+        Position = UDim2.new(0.5,-300,0.5,-190),
         BackgroundColor3 = C.bg,
         BorderSizePixel = 0,
         ClipsDescendants = true
@@ -304,8 +304,8 @@ function Library.new(config)
 
         mobileLayout = viewportWidth <= 650 or (UIS.TouchEnabled and viewportWidth <= 900)
 
-        local width = math.max(260, math.min(720, viewportWidth - 20))
-        local height = math.max(220, math.min(430, viewportHeight - 24))
+        local width = math.max(260, math.min(600, viewportWidth - 20))
+        local height = math.max(220, math.min(380, viewportHeight - 24))
         expandedSize = UDim2.fromOffset(width,height)
 
         window.Size = minimized and UDim2.fromOffset(width,42) or expandedSize
@@ -324,15 +324,15 @@ function Library.new(config)
             content.Size = UDim2.new(1,-16,1,-102)
         else
             sidebar.Position = UDim2.fromOffset(0,42)
-            sidebar.Size = UDim2.new(0,150,1,-42)
+            sidebar.Size = UDim2.new(0,130,1,-42)
             tabs.Position = UDim2.fromOffset(8,10)
             tabs.Size = UDim2.new(1,-16,1,-20)
             tabs.AutomaticCanvasSize = Enum.AutomaticSize.Y
             tabs.ScrollingDirection = Enum.ScrollingDirection.Y
             tabsLayout.FillDirection = Enum.FillDirection.Vertical
             tabsLayout.Padding = UDim.new(0,6)
-            content.Position = UDim2.fromOffset(162,52)
-            content.Size = UDim2.new(1,-174,1,-62)
+            content.Position = UDim2.fromOffset(142,52)
+            content.Size = UDim2.new(1,-154,1,-62)
         end
 
         for _,item in ipairs(api.Tabs) do
